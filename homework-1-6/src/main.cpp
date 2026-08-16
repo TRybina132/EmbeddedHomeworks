@@ -34,14 +34,14 @@ void loop() {
   float error = abs(voltage - voltageFromFunction); 
 
   
-  unsigned long t = millis();
-  Serial.print(t);
-  Serial.print(",");
-  Serial.println(voltage, 4);
+  // unsigned long t = millis();
+  // Serial.print(t);
+  // Serial.print(",");
+  // Serial.println(voltage, 4);
 
-  // Serial.println("ADC Value: " + String(adcValue));
-  // Serial.println("Voltage: " + String(voltage, 3) + " V");
-  // Serial.println("Voltage (from function): " + String(voltageFromFunction, 3) + " V");
-  // Serial.println("Bias: " + String(error, 6) + " V");
+  Serial.println("ADC Value: " + String(adcValue));
+  Serial.println("Voltage: " + String(voltage, 3) + " V");
+  Serial.println("Voltage (from function): " + String(voltageFromFunction, 3) + " V");
+  Serial.println("Bias: " + String(error, 6) + " V");
   delay(100);
 }
