@@ -1,18 +1,13 @@
 #include <Arduino.h>
+#include "led.h"
+#include "ledConfig.cpp"
 
-// put function declarations here:
-int myFunction(int, int);
+Led led(LedConfig::LedPin, LedConfig::intervalMs);
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+  led.init(); 
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-}
-
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+  led.update();
 }
