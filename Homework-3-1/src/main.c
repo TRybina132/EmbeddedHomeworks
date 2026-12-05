@@ -14,8 +14,7 @@
 #include "esp_adc/adc_cali.h"
 #include "esp_adc/adc_cali_scheme.h"
 
-#define GPIO_LED 16
-#define LDR_PIN ADC_CHANNEL_3 
+#define LDR_PIN ADC_CHANNEL_5
 #define LDR_ADC_UNIT ADC_UNIT_1
 #define LDR_ADC_ATTEN ADC_ATTEN_DB_12
 #define bufferSize 10
@@ -46,16 +45,6 @@ void app_main(void)
 
     // Кофнігурація ADC каналу
     ESP_ERROR_CHECK(adc_oneshot_config_channel(adc_handle, LDR_PIN, &channel_config));
-
-    // Кофнігурація GPIO для світлодіода
-    gpio_config_t led_gpio_conf = {
-        .pin_bit_mask = (1ULL << GPIO_LED),
-        .mode = GPIO_MODE_OUTPUT,
-        .pull_up_en = GPIO_PULLUP_DISABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE,
-        .intr_type = GPIO_INTR_DISABLE
-    };
-    gpio_config(&led_gpio_conf);
 
     // Кофнігурація ADC калібрації
     adc_cali_handle_t calibration_handle;

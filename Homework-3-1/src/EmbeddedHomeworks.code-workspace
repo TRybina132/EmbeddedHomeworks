@@ -11,6 +11,10 @@
 		{
 			"name": "Homework-3-1",
 			"path": ".."
+		},
+		{
+			"name": "Homework-3-2",
+			"path": "../../Homework-3-2"
 		}
 	],
 	"settings": {}
